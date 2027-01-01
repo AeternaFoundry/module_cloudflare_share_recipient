@@ -14,6 +14,10 @@ output "share_recipients_created" {
   description = "Map of created values across all share_recipients, keyed the same as var.share_recipients except keys with no created are omitted"
   value       = { for k, v in cloudflare_share_recipient.share_recipients : k => v.created if v.created != null && length(v.created) > 0 }
 }
+output "share_recipients_include_resources" {
+  description = "Map of include_resources values across all share_recipients, keyed the same as var.share_recipients except keys with no include_resources are omitted"
+  value       = { for k, v in cloudflare_share_recipient.share_recipients : k => v.include_resources if v.include_resources != null }
+}
 output "share_recipients_modified" {
   description = "Map of modified values across all share_recipients, keyed the same as var.share_recipients except keys with no modified are omitted"
   value       = { for k, v in cloudflare_share_recipient.share_recipients : k => v.modified if v.modified != null && length(v.modified) > 0 }
